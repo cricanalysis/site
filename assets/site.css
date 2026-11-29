@@ -87,6 +87,7 @@ h3{font:700 1.05rem/1.3 var(--body);margin-top:14px}
 .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border:1px solid currentColor;white-space:nowrap}
 .tag.good{color:var(--turf)}
 .tag.bad{color:var(--red)}
+.tag.close{color:var(--flood)}
 .more a{font-weight:700}
 .star{color:var(--mute);font-size:.85rem}
 .fold{border-top:1px solid var(--line)}
@@ -161,6 +162,7 @@ th{font-weight:500;font-size:.85rem;color:var(--mute)}
 .arch th,.arch td{text-align:left}
 .arch small{display:block}
 .arch td:last-child{white-space:nowrap}
+.arch .tag.close{display:block;width:fit-content;margin-top:5px}
 .index{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px;max-width:900px}
 .index li{padding:9px 0;border-bottom:1px solid var(--line)}
 .results,.plain{padding:0;display:flex;flex-direction:column;max-width:640px}
