@@ -193,11 +193,20 @@ th{font-weight:500;font-size:.85rem;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-top:16px;gap:6px}
 .links{display:flex;gap:20px;flex-wrap:wrap;margin-top:6px}
 .signup{max-width:640px;background:var(--panel);border:1px solid var(--line);padding:22px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
-.signup form{display:flex;gap:10px;flex-wrap:wrap}
-.signup input{flex:1 1 220px;min-width:0;font:inherit;color:var(--chalk);background:rgba(245,242,232,.08);border:1px solid var(--line);padding:11px 12px}
-.signup input:focus-visible{outline:2px solid var(--flood);outline-offset:1px}
-.signup button{font:700 1rem var(--body);color:var(--night);background:var(--flood);border:0;padding:11px 18px;cursor:pointer}
-.signup button:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
+.signup form,.gate form{display:flex;gap:10px;flex-wrap:wrap}
+.signup input,.gate input{flex:1 1 220px;min-width:0;font:inherit;color:var(--chalk);background:rgba(245,242,232,.08);border:1px solid var(--line);padding:11px 12px}
+.signup input:focus-visible,.gate input:focus-visible{outline:2px solid var(--flood);outline-offset:1px}
+.signup button,.gate button{font:700 1rem var(--body);color:var(--night);background:var(--flood);border:0;padding:11px 18px;cursor:pointer}
+.signup button:focus-visible,.gate button:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
+/* the email lock (owner, 2026-12-03): a number for a match not yet decided stays blurred until this device is open (html.open) */
+html:not(.open) .lk{filter:blur(.3em);user-select:none;-webkit-user-select:none;cursor:pointer}
+html:not(.open) span.lk{display:inline-block}
+html:not(.open) .sides.lk,html:not(.open) .bar.lk{filter:none}
+html:not(.open) .sides.lk .pct{filter:blur(.2em);color:var(--mute)}
+html:not(.open) .bar.lk span{width:50%!important;background:rgba(245,242,232,.2)!important}
+.gate{max-width:640px;background:rgba(255,217,90,.08);border:1px solid var(--flood);padding:20px;display:flex;flex-direction:column;gap:10px}
+.gate[hidden],.signup[hidden]{display:none}
+.gate h3{font:italic 800 1.7rem/1 var(--display);text-transform:uppercase;color:var(--flood)}
 .promo{max-width:640px;border-left:4px solid var(--flood);background:rgba(11,20,55,.62);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .promo h2{font-size:clamp(1.5rem,5vw,2rem)}
 .promo .links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}

@@ -41,4 +41,31 @@ document.querySelectorAll('.share .copy').forEach(b=>b.addEventListener('click',
   navigator.clipboard?navigator.clipboard.writeText(u).then(done,ask):ask();}));
 const openTarget=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView();}};
 addEventListener('hashchange',openTarget);openTarget();
+// The email lock (owner, 2026-12-03). A number for a match not yet decided (.lk) stays blurred until this device is open:
+// for the day an email is first entered here (ca_day), and for good once the address is confirmed (ca_ok: Kit's confirm
+// link lands on /confirmed/, and every link in the 5 PM email carries utm_source=email). Those two notes are all that is
+// kept, on this device only, with no address. A browser that keeps nothing is left open. The head script sets html.open
+// before the first paint; this part draws the box, records the free day on Subscribe, and redraws after Back.
+const store=(()=>{try{localStorage.setItem('ca_t','1');localStorage.removeItem('ca_t');return localStorage}catch(e){return null}})(),
+  day=()=>new Date().toLocaleDateString('en-CA'),root=document.documentElement;
+if(store&&(location.pathname.indexOf('/confirmed')===0||new URLSearchParams(location.search).get('utm_source')==='email'))store.setItem('ca_ok','1');
+const form=b=>`<form method="post" action="https://app.kit.com/forms/10250070/subscriptions"><label class="sr" for="gate-email">Email address</label><input id="gate-email" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com"><button type="submit">${b}</button></form>`,
+  small=`<p class="note">For readers aged 18 or over. Your address is used only for our emails. See the <a href="https://cricanalysis.co.in/#privacy">privacy policy</a>.</p>`;
+const box={fresh:`<h3>See the numbers free</h3><p>Enter your email and the win chances open straight away. You also get our free email at about 5 PM Indian time with tomorrow's early calls.</p>`
+    +form('Show the numbers')+`<p class="note">We email you a link to confirm your address. Tap it to keep the numbers open after today.</p>`+small,
+  used:`<h3>Confirm your email to keep seeing the numbers</h3><p>Your free day is over. Open the email from CricAnalysis and tap the link to confirm. Not there? Look in Spam or Promotions.</p><p>Already confirmed? Tap any link in our 5 PM email on this device.</p>`
+    +form('Send the link again')+small};
+const state=()=>!store||store.getItem('ca_ok')||store.getItem('ca_day')===day()?'open':store.getItem('ca_day')?'used':'fresh';
+const apply=()=>{const st=state(),g=document.querySelector('.gate'),shut=st!=='open'&&!!g&&!!document.querySelector('.lk');
+  root.classList.toggle('open',st==='open');
+  if(g){g.hidden=!shut;if(shut&&g.dataset.st!==st){g.innerHTML=box[st];g.dataset.st=st;}}
+  document.querySelectorAll('.signup').forEach(e=>e.hidden=shut);};
+document.addEventListener('submit',e=>{const f=e.target;
+  if(store&&f.action.indexOf('kit.com')>-1&&!store.getItem('ca_ok')&&!store.getItem('ca_day'))store.setItem('ca_day',day());});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.lk,a[href$="#emails"],a.back'),g=document.querySelector('.gate');
+  if(!t)return;
+  if(t.classList.contains('back')){if(history.length>1){e.preventDefault();history.back();}return;}
+  if(g&&!g.hidden){e.preventDefault();g.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});const i=g.querySelector('input');if(i)i.focus({preventScroll:true});}});
+addEventListener('pageshow',e=>{if(e.persisted)apply();});
+apply();
 })();
