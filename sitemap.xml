@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://cricanalysis.co.in/</loc><lastmod>2026-12-06</lastmod></url>
-<url><loc>https://cricanalysis.co.in/matches/</loc><lastmod>2026-12-06</lastmod></url>
-<url><loc>https://cricanalysis.co.in/teams/</loc><lastmod>2026-12-06</lastmod></url>
-<url><loc>https://cricanalysis.co.in/competitions/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://cricanalysis.co.in/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://cricanalysis.co.in/matches/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://cricanalysis.co.in/teams/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://cricanalysis.co.in/competitions/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-08-03-southern-brave-vs-welsh-fire-hundred/</loc><lastmod>2026-08-03</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-08-04-pakistan-vs-sri-lanka-womens-t20i/</loc><lastmod>2026-08-04</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-08-04-london-spirit-vs-sunrisers-leeds-womens-hundred/</loc><lastmod>2026-08-04</lastmod></url>
@@ -551,7 +551,6 @@
 <url><loc>https://cricanalysis.co.in/matches/2026-12-05-perth-scorchers-vs-sydney-sixers-wbbl/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-12-05-abu-dhabi-knight-riders-vs-gulf-giants-ilt20/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-12-06-desert-vipers-vs-dubai-capitals-ilt20/</loc><lastmod>2026-12-06</lastmod></url>
-<url><loc>https://cricanalysis.co.in/matches/2026-12-06-mi-emirates-vs-sharjah-warriorz-ilt20/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-12-07-bangladesh-vs-south-africa-odi/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://cricanalysis.co.in/matches/2026-12-07-gulf-giants-vs-mi-emirates-ilt20/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://cricanalysis.co.in/teams/southern-brave/</loc><lastmod>2026-08-10</lastmod></url>
@@ -729,5 +728,5 @@
 <url><loc>https://cricanalysis.co.in/competitions/tnpl/</loc><lastmod>2026-08-26</lastmod></url>
 <url><loc>https://cricanalysis.co.in/competitions/wbbl/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://cricanalysis.co.in/competitions/wcpl/</loc><lastmod>2026-09-17</lastmod></url>
-<url><loc>https://cricanalysis.co.in/competitions/bbl/last-season/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://cricanalysis.co.in/competitions/bbl/last-season/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>
