@@ -66,4 +66,18 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(g&&!g.hidden){e.preventDefault();g.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});const i=g.querySelector('input');if(i)i.focus({preventScroll:true});}});
 addEventListener('pageshow',e=>{if(e.persisted)apply();});
 apply();
+// New or returning (owner, 2026-12-07: "add the exact count for returning visitors"). One more note on this device, ca_n =
+// "visits,hour of the last page". A page opened 8 hours or more after the last one is a new visit. GoatCounter is told only
+// visitor-new or visitor-returning-N, once a visit; a confirmed reader with no note yet has been here before. The ad tag (q) is
+// left off, or every ad click would be counted twice. Nothing is kept or sent where GoatCounter itself would not count.
+const visit=()=>{const g=window.goatcounter;if(!store||!g||!g.url||g.filter())return;
+  const hour=Math.floor(Date.now()/36e5),old=(store.getItem('ca_n')||'').split(','),n=+old[0]||(store.getItem('ca_ok')?1:0),
+    again=!old[1]||hour-old[1]>=8;
+  store.setItem('ca_n',(again?n+1:n)+','+hour);
+  if(!again)return;
+  const u=new URL(g.url({path:n?'visitor-returning-'+Math.min(n+1,10):'visitor-new',title:n?'Returning visitor':'New visitor',referrer:'',event:true}));
+  u.searchParams.delete('q');navigator.sendBeacon(u);},
+  gc=document.querySelector('script[data-goatcounter]'),
+  whenSeen=()=>document.visibilityState==='hidden'?document.addEventListener('visibilitychange',whenSeen,{once:true}):visit();
+if(gc)window.goatcounter&&window.goatcounter.count?whenSeen():gc.addEventListener('load',whenSeen);
 })();
