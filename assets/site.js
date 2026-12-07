@@ -33,6 +33,7 @@ if(!still&&'IntersectionObserver' in window){
   document.querySelectorAll('.anim').forEach(e=>{e.classList.add('pre');io.observe(e);});
 }
 const times=document.querySelectorAll('time[data-ts]');
+document.querySelectorAll('[data-day]').forEach(e=>{const d=new Date(+e.dataset.day*1000);if(!isNaN(d))e.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','');});
 times.forEach(t=>{const d=new Date(+t.dataset.ts*1000);if(!isNaN(d))t.textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});});
 if(times.length&&document.getElementById('tz'))document.getElementById('tz').textContent='Start times are shown in your local time.';
 if(times.length)document.querySelectorAll('.tzs').forEach(e=>e.textContent='(your local time)');
