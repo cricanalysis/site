@@ -201,6 +201,8 @@ footer{border-top:1px solid var(--line);padding-top:16px;gap:6px}
 /* the email lock (owner, 2026-12-03): a number for a match not yet decided stays blurred until this device is open (html.open) */
 html:not(.open) .lk{filter:blur(.3em);user-select:none;-webkit-user-select:none;cursor:pointer}
 html:not(.open) span.lk{display:inline-block}
+html.open .ifshut,html:not(.open) .ifopen{display:none}
+.ask{display:inline-block;white-space:nowrap}
 html:not(.open) .sides.lk,html:not(.open) .bar.lk{filter:none}
 html:not(.open) .sides.lk .pct{filter:blur(.2em);color:var(--mute)}
 html:not(.open) .bar.lk span{width:50%!important;background:rgba(245,242,232,.2)!important}

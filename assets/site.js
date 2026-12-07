@@ -54,8 +54,8 @@ if(store&&(location.pathname.indexOf('/confirmed')===0||new URLSearchParams(loca
 if(store)store.removeItem('ca_day');
 const form=b=>`<form method="post" action="https://app.kit.com/forms/10250070/subscriptions"><label class="sr" for="gate-email">Email address</label><input id="gate-email" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com"><button type="submit">${b}</button></form>`,
   small=`<p class="note">For readers aged 18 or over. Your address is used only for our emails. See the <a href="https://cricanalysis.co.in/#privacy">privacy policy</a>.</p>`;
-const box={fresh:`<h3>Confirm your email to see the numbers</h3><p>Enter your email, then tap the link in the email we send you. The win chances open as soon as you confirm. You also get our free email at about 5 PM Indian time with tomorrow's early calls.</p>`
-    +form('Email me the link')+`<p class="note">Signed up before? Tap the link in our confirmation email, or any link in our 5 PM email, on this device. Not there? Look in Spam or Promotions.</p>`+small};
+const box={fresh:`<h3>Subscribe free to see the numbers</h3><p>Enter your email, then tap the link we send you. Each team's chance of winning opens as soon as you confirm. You also get our free email at about 5 PM Indian time with tomorrow's early calls.</p>`
+    +form('Subscribe')+`<p class="note">Already subscribed? Tap the link in our confirmation email, or any link in our 5 PM email, on this device. Not there? Look in Spam or Promotions.</p>`+small};
 const state=()=>!store||store.getItem('ca_ok')?'open':'fresh';
 const apply=()=>{const st=state(),g=document.querySelector('.gate'),shut=st!=='open'&&!!g&&!!document.querySelector('.lk');
   root.classList.toggle('open',st==='open');
