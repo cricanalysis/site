@@ -206,8 +206,9 @@ html.open .ifshut,html:not(.open) .ifopen{display:none}
 html:not(.open) .sides.lk,html:not(.open) .bar.lk{filter:none}
 html:not(.open) .sides.lk .pct{filter:blur(.2em);color:var(--mute)}
 html:not(.open) .bar.lk span{width:50%!important;background:rgba(245,242,232,.2)!important}
-.go{align-self:flex-start;font:700 1.1rem var(--body);color:var(--night);background:var(--flood);padding:13px 24px;text-decoration:none}
-.go:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
+/* a.go, never plain .go: the script also puts the class go on each .anim card as it scrolls in, which turned them yellow on 2026-12-08 */
+a.go{align-self:flex-start;font:700 1.1rem var(--body);color:var(--night);background:var(--flood);padding:13px 24px;text-decoration:none}
+a.go:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
 .steps{display:flex;flex-direction:column;gap:12px;max-width:56ch;margin:0;padding-left:1.4em}
 .gate{max-width:640px;background:rgba(255,217,90,.08);border:1px solid var(--flood);padding:20px;display:flex;flex-direction:column;gap:10px}
 .gate[hidden],.signup[hidden]{display:none}
