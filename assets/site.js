@@ -46,17 +46,19 @@ addEventListener('hashchange',openTarget);openTarget();
 // which happens only once the address is confirmed (ca_ok: Kit's confirm link lands on /confirmed/, and every link in the
 // 5 PM email carries utm_source=email). No free day since 2026-12-06 (owner: "They should confirm and then see the numbers"):
 // re-entering an address, confirmed or not, no longer opens anything. That one note is all that is kept, on this device only,
-// with no address. A browser that keeps nothing is left open. The head script sets html.open before the first paint;
+// with no address. A browser that keeps nothing stays locked, except on the page an email link opened (owner, 2026-12-12).
+// The head script sets html.open before the first paint;
 // this part draws the box and redraws after Back.
 const store=(()=>{try{localStorage.setItem('ca_t','1');localStorage.removeItem('ca_t');return localStorage}catch(e){return null}})(),
   root=document.documentElement;
-if(store&&(location.pathname.indexOf('/confirmed')===0||new URLSearchParams(location.search).get('utm_source')==='email'))store.setItem('ca_ok','1');
+const viaEmail=location.pathname.indexOf('/confirmed')===0||new URLSearchParams(location.search).get('utm_source')==='email';
+if(store&&viaEmail)store.setItem('ca_ok','1');
 if(store)store.removeItem('ca_day');
 const form=b=>`<form method="post" action="https://app.kit.com/forms/10250070/subscriptions"><label class="sr" for="gate-email">Email address</label><input id="gate-email" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com"><button type="submit">${b}</button></form>`,
   small=`<p class="note">For readers aged 18 or over. Your address is used only for our emails. See the <a href="https://cricanalysis.co.in/#privacy">privacy policy</a>.</p>`;
 const box={fresh:`<h3>Subscribe free to see the numbers</h3><p>Enter your email, then tap the link we send you. Each team's chance of winning opens as soon as you confirm. You also get our free email at about 5 PM Indian time with tomorrow's early calls.</p>`
     +form('Subscribe')+`<p class="note">Already subscribed? Tap the link in our confirmation email, or any link in our 5 PM email, on this device. Not there? Look in Spam or Promotions.</p>`+small};
-const state=()=>!store||store.getItem('ca_ok')?'open':'fresh';
+const state=()=>(store?store.getItem('ca_ok'):viaEmail)?'open':'fresh';
 const apply=()=>{const st=state(),g=document.querySelector('.gate'),shut=st!=='open'&&!!g&&!!document.querySelector('.lk');
   root.classList.toggle('open',st==='open');
   if(g){g.hidden=!shut;if(shut&&g.dataset.st!==st){g.innerHTML=box[st];g.dataset.st=st;}}
