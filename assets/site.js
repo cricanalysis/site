@@ -1,5 +1,21 @@
 
-(()=>{
+(async()=>{
+// Sealed blocks (2026-12-14): with the key the head script kept, open every [data-seal] at once, before anything else runs.
+// null = this browser cannot check (no crypto.subtle), false = wrong or old key, which is then forgotten.
+const key=window.CA_K||null;
+const unseal=async k=>{const els=[...document.querySelectorAll('[data-seal]')];if(!els.length)return true;
+  try{const E=s=>new TextEncoder().encode(s),ck=await crypto.subtle.importKey('raw',E(k),{name:'HMAC',hash:'SHA-256'},false,['sign']),
+      mac=async(...a)=>{const b=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let o=0;for(const x of a){b.set(x,o);o+=x.length;}return new Uint8Array(await crypto.subtle.sign('HMAC',ck,b));},
+      out=[];
+    for(const el of els){const r=Uint8Array.from(el.dataset.seal.match(/../g),h=>parseInt(h,16)),n=r.subarray(0,12),c=r.subarray(12,r.length-8),
+        t=await mac(E('t'),n,c),p=new Uint8Array(c.length);
+      if(t.subarray(0,8).some((v,i)=>v!==r[r.length-8+i]))return false;
+      for(let i=0;i<c.length;i+=32){const j=i/32,s=await mac(E('s'),n,new Uint8Array([j>>>24,j>>>16&255,j>>>8&255,j&255]));
+        for(let q=0;q<32&&i+q<c.length;q++)p[i+q]=c[i+q]^s[q];}
+      out.push(new TextDecoder().decode(p));}
+    els.forEach((el,i)=>{el.innerHTML=out[i];el.removeAttribute('data-seal');});return true;}catch(e){return null;}};
+const opened=key?await unseal(key):false;
+if(opened===false&&key){try{localStorage.removeItem('ca_k')}catch(e){}}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.worm').forEach(w=>{
   const pts=JSON.parse(w.querySelector('.worm-data').textContent),line=w.querySelector('.line'),ball=w.querySelector('.ball'),
@@ -43,22 +59,19 @@ document.querySelectorAll('.share .copy').forEach(b=>b.addEventListener('click',
 const openTarget=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView();}};
 addEventListener('hashchange',openTarget);openTarget();
 // The email lock (owner, 2026-12-03). A number for a match not yet decided (.lk) stays blurred until this device is open,
-// which happens only once the address is confirmed (ca_ok: Kit's confirm link lands on /confirmed/, and every link in the
-// 5 PM email carries utm_source=email). No free day since 2026-12-06 (owner: "They should confirm and then see the numbers"):
+// which happens only with the key in the links of our own emails (?k=: every link in the 5 PM email, and Kit's confirm link).
+// Until 2026-12-14 any visit to /confirmed/ or with ?utm_source=email opened it, and the numbers sat in the page under the blur. No free day since 2026-12-06 (owner: "They should confirm and then see the numbers"):
 // re-entering an address, confirmed or not, no longer opens anything. That one note is all that is kept, on this device only,
 // with no address. A browser that keeps nothing stays locked, except on the page an email link opened (owner, 2026-12-12).
-// The head script sets html.open before the first paint;
-// this part draws the box and redraws after Back.
+// The head script keeps the key; this part opened the sealed blocks (top), and draws the box and redraws after Back.
 const store=(()=>{try{localStorage.setItem('ca_t','1');localStorage.removeItem('ca_t');return localStorage}catch(e){return null}})(),
   root=document.documentElement;
-const viaEmail=location.pathname.indexOf('/confirmed')===0||new URLSearchParams(location.search).get('utm_source')==='email';
-if(store&&viaEmail)store.setItem('ca_ok','1');
 if(store)store.removeItem('ca_day');
 const form=b=>`<form method="post" action="https://app.kit.com/forms/10250070/subscriptions"><label class="sr" for="gate-email">Email address</label><input id="gate-email" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com"><button type="submit">${b}</button></form>`,
   small=`<p class="note">For readers aged 18 or over. Your address is used only for our emails. See the <a href="https://cricanalysis.co.in/#privacy">privacy policy</a>.</p>`;
 const box={fresh:`<h3>Subscribe free to see the numbers</h3><p>Enter your email, then tap the link we send you. Each team's chance of winning opens as soon as you confirm. You also get our free email at about 5 PM Indian time with tomorrow's early calls.</p>`
     +form('Subscribe')+`<p class="note">Already subscribed? Tap the link in our confirmation email, or any link in our 5 PM email, on this device. Not there? Look in Spam or Promotions.</p>`+small};
-const state=()=>(store?store.getItem('ca_ok'):viaEmail)?'open':'fresh';
+const state=()=>opened?'open':'fresh';
 const apply=()=>{const st=state(),g=document.querySelector('.gate'),shut=st!=='open'&&!!g&&!!document.querySelector('.lk');
   root.classList.toggle('open',st==='open');
   if(g){g.hidden=!shut;if(shut&&g.dataset.st!==st){g.innerHTML=box[st];g.dataset.st=st;}}
@@ -69,6 +82,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(g&&!g.hidden){e.preventDefault();g.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});const i=g.querySelector('input');if(i)i.focus({preventScroll:true});}});
 addEventListener('pageshow',e=>{if(e.persisted)apply();});
 apply();
+root.classList.remove('key');
 // New or returning (owner, 2026-12-07: "add the exact count for returning visitors"). One more note on this device, ca_n =
 // "visits,hour of the last page". A page opened 8 hours or more after the last one is a new visit. GoatCounter is told only
 // visitor-new or visitor-returning-N, once a visit; a confirmed reader with no note yet has been here before. The ad tag (q) is

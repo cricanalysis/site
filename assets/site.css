@@ -202,6 +202,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;gap:6px}
 html:not(.open) .lk{filter:blur(.3em);user-select:none;-webkit-user-select:none;cursor:pointer}
 html:not(.open) span.lk{display:inline-block}
 html.open .ifshut,html:not(.open) .ifopen{display:none}
+html.key:not(.open) .ifshut{visibility:hidden}
 .ask{display:inline-block;white-space:nowrap}
 html:not(.open) .sides.lk,html:not(.open) .bar.lk{filter:none}
 html:not(.open) .sides.lk .pct{filter:blur(.2em);color:var(--mute)}
